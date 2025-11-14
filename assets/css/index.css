@@ -1,0 +1,178 @@
+:root {
+  --color-cyan: hsl(178, 60%, 48%);
+  --color-light-cyan: hsl(178, 75%, 65%);
+  --color-yellow: hsl(39, 88%, 58%);
+  --color-light-yellow: hsl(39, 100%, 69%);
+  --color-dark-navy: hsl(202, 32%, 15%);
+  --color-semi-navy: hsl(199, 35%, 19%);
+  --color-silver: hsl(198, 23%, 72%);
+  --color-light-silver: hsl(197, 33%, 89%);
+
+  --pick-mark-bg-color: hsl(199, 35%, 12%);
+
+  --primary-button-bg-color: hsl(39, 88%, 45%);
+  --secondary-button-bg-color: hsl(178, 60%, 40%);
+
+  --primary-button-backdrop: inset 0px -8px 0px var(--primary-button-bg-color);
+  --secondary-button-backdrop: inset 0px -8px 0px var(--secondary-button-bg-color);
+
+  --pick-mark-backdrop: inset 0px -8px 0px var(--pick-mark-bg-color);
+
+  --heading-font-size-l: 40px;
+  --heading-font-size-m: 24px;
+  --heading-font-size-s: 20px;
+  --heading-font-size-xs: 16px;
+
+  --heading-letter-spacing-l: 2.5px;
+  --heading-letter-spacing-m: 1.5px;
+  --heading-letter-spacing-s: 1.25px;
+  --heading-letter-spacing-xs: 1px;
+
+  --body-font-size: 14px;
+  --body-letter-spacing: 0.8px;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/outfit-v15-latin-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500;
+  src: url("../fonts/outfit-v15-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/outfit-v15-latin-700.woff2") format("woff2");
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  font-family: "Outfit", sans-serif;
+  background-color: var(--color-dark-navy);
+  color: var(--color-silver);
+  font-weight: 500;
+  font-size: var(--body-font-size);
+  letter-spacing: var(--body-letter-spacing);
+  text-transform: uppercase;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.container.new-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 85%;
+}
+
+.logo {
+  display: flex;
+  gap: 8px;
+}
+
+.x-icon,
+.o-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.pick-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  background-color: var(--color-semi-navy);
+  box-shadow: inset 0px -8px 0px #10212a;
+  border-radius: 15px;
+  width: 100%;
+}
+
+.pick-mark-heading {
+  font-size: var(--heading-font-size-xs);
+  letter-spacing: var(--heading-letter-spacing-xs);
+}
+
+.mark-selector {
+  display: flex;
+  background-color: var(--color-dark-navy);
+  padding: 16px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.game-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 14px 22px 22px 22px;
+  color: var(--color-dark-navy);
+  font-size: var(--heading-font-size-xs);
+  font-weight: bold;
+  letter-spacing: var(--heading-letter-spacing-xs);
+  border-radius: 15px;
+  text-transform: uppercase;
+}
+
+.button.primary {
+  background-color: var(--color-yellow);
+  box-shadow: var(--primary-button-backdrop);
+}
+
+.button.secondary {
+  background-color: var(--color-cyan);
+  box-shadow: var(--secondary-button-backdrop);
+}
+
+.button.pick {
+  background-color: transparent;
+  border-radius: 10px;
+  color: var(--color-silver);
+  padding: 11px;
+}
+
+.button.pick.selected {
+  background-color: var(--color-silver);
+  color: var(--color-dark-navy);
+}
