@@ -15,75 +15,95 @@
     <title>Frontend Mentor | Tic Tac Toe</title>
   </head>
   <body>
-    <main class="container new-game">
-      <header class="logo">
-        <svg
-          class="x-icon"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 64 64"
-        >
-          <path
-            d="M15.002 1.147 32 18.145 48.998 1.147a3 3 0 0 1 4.243 0l9.612 9.612a3 3 0 0 1 0 4.243L45.855 32l16.998 16.998a3 3 0 0 1 0 4.243l-9.612 9.612a3 3 0 0 1-4.243 0L32 45.855 15.002 62.853a3 3 0 0 1-4.243 0L1.147 53.24a3 3 0 0 1 0-4.243L18.145 32 1.147 15.002a3 3 0 0 1 0-4.243l9.612-9.612a3 3 0 0 1 4.243 0Z"
-            fill="#31C3BD"
-            fill-rule="evenodd"
-          />
-        </svg>
-        <svg
-          class="o-icon"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 64 64"
-        >
-          <path
-            d="M32 0c17.673 0 32 14.327 32 32 0 17.673-14.327 32-32 32C14.327 64 0 49.673 0 32 0 14.327 14.327 0 32 0Zm0 18.963c-7.2 0-13.037 5.837-13.037 13.037 0 7.2 5.837 13.037 13.037 13.037 7.2 0 13.037-5.837 13.037-13.037 0-7.2-5.837-13.037-13.037-13.037Z"
-            fill="#F2B137"
-          />
-        </svg>
-      </header>
+    <main class="container">
+      <div class="start-menu hidden">
+        <header class="logo">
+          <svg
+            class="x-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 64 64"
+          >
+            <path
+              d="M15.002 1.147 32 18.145 48.998 1.147a3 3 0 0 1 4.243 0l9.612 9.612a3 3 0 0 1 0 4.243L45.855 32l16.998 16.998a3 3 0 0 1 0 4.243l-9.612 9.612a3 3 0 0 1-4.243 0L32 45.855 15.002 62.853a3 3 0 0 1-4.243 0L1.147 53.24a3 3 0 0 1 0-4.243L18.145 32 1.147 15.002a3 3 0 0 1 0-4.243l9.612-9.612a3 3 0 0 1 4.243 0Z"
+              fill="#31C3BD"
+              fill-rule="evenodd"
+            />
+          </svg>
+          <svg
+            class="o-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 64 64"
+          >
+            <path
+              d="M32 0c17.673 0 32 14.327 32 32 0 17.673-14.327 32-32 32C14.327 64 0 49.673 0 32 0 14.327 14.327 0 32 0Zm0 18.963c-7.2 0-13.037 5.837-13.037 13.037 0 7.2 5.837 13.037 13.037 13.037 7.2 0 13.037-5.837 13.037-13.037 0-7.2-5.837-13.037-13.037-13.037Z"
+              fill="#F2B137"
+            />
+          </svg>
+        </header>
 
-      <div class="pick-mark" aria-labelledby="pick-mark-heading">
-        <h1 class="pick-mark-heading" id="pick-mark-heading">
-          Pick Player's Mark
-        </h1>
+        <div class="pick-mark" aria-labelledby="pick-mark-heading">
+          <h1 class="pick-mark-heading" id="pick-mark-heading">
+            Pick Player's Mark
+          </h1>
 
-        <div
-          class="mark-selector"
-          role="group"
-          aria-pressed="true"
-          aria-label="Select X"
-        >
-          <button class="button pick">
-            <svg
-              class="x-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 64 64"
+          <div
+            class="mark-selector"
+            role="group"
+            aria-pressed="true"
+            aria-label="Select X"
+          >
+            <button
+              id="pick-x"
+              class="button pick"
+              data-mark="X"
+              aria-pressed="false"
             >
-              <path
-                d="M15.002 1.147 32 18.145 48.998 1.147a3 3 0 0 1 4.243 0l9.612 9.612a3 3 0 0 1 0 4.243L45.855 32l16.998 16.998a3 3 0 0 1 0 4.243l-9.612 9.612a3 3 0 0 1-4.243 0L32 45.855 15.002 62.853a3 3 0 0 1-4.243 0L1.147 53.24a3 3 0 0 1 0-4.243L18.145 32 1.147 15.002a3 3 0 0 1 0-4.243l9.612-9.612a3 3 0 0 1 4.243 0Z"
-                fill="currentColor"
-                fill-rule="evenodd"
-              />
-            </svg>
-          </button>
-          <button class="button pick selected">
-            <svg
-              class="o-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 64 64"
+              <svg
+                class="x-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64"
+              >
+                <path
+                  d="M15.002 1.147 32 18.145 48.998 1.147a3 3 0 0 1 4.243 0l9.612 9.612a3 3 0 0 1 0 4.243L45.855 32l16.998 16.998a3 3 0 0 1 0 4.243l-9.612 9.612a3 3 0 0 1-4.243 0L32 45.855 15.002 62.853a3 3 0 0 1-4.243 0L1.147 53.24a3 3 0 0 1 0-4.243L18.145 32 1.147 15.002a3 3 0 0 1 0-4.243l9.612-9.612a3 3 0 0 1 4.243 0Z"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <button
+              id="pick-o"
+              class="button pick selected"
+              data-mark="O"
+              aria-pressed="true"
             >
-              <path
-                d="M32 0c17.673 0 32 14.327 32 32 0 17.673-14.327 32-32 32C14.327 64 0 49.673 0 32 0 14.327 14.327 0 32 0Zm0 18.963c-7.2 0-13.037 5.837-13.037 13.037 0 7.2 5.837 13.037 13.037 13.037 7.2 0 13.037-5.837 13.037-13.037 0-7.2-5.837-13.037-13.037-13.037Z"
-                fill="currentColor"
-              />
-            </svg>
-          </button>
+              <svg
+                class="o-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64"
+              >
+                <path
+                  d="M32 0c17.673 0 32 14.327 32 32 0 17.673-14.327 32-32 32C14.327 64 0 49.673 0 32 0 14.327 14.327 0 32 0Zm0 18.963c-7.2 0-13.037 5.837-13.037 13.037 0 7.2 5.837 13.037 13.037 13.037 7.2 0 13.037-5.837 13.037-13.037 0-7.2-5.837-13.037-13.037-13.037Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <p class="pick-mark-reminder">Remember: X goes first</p>
         </div>
 
-        <p class="pick-mark-reminder">Remember: X goes first</p>
+        <div class="game-options">
+          <button id="mode-cpu" class="button primary">
+            New Game (VS CPU)
+          </button>
+          <button id="mode-player" class="button secondary">
+            New Game (VS Player)
+          </button>
+        </div>
       </div>
 
-      <div class="game-options">
-        <button class="button primary">New Game (VS CPU)</button>
-        <button class="button secondary">New Game (VS Player)</button>
+      <div class="game-board">
+        <h1>Test</h1>
       </div>
     </main>
   </body>
