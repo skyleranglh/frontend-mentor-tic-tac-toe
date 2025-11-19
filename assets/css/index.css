@@ -210,9 +210,16 @@ button {
 }
 
 .game-board-header {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  gap: 20px;
   align-items: center;
+}
+
+.game-board-header .button.reset {
+  width: 40px;
+  height: 40px;
+  justify-self: end;
 }
 
 .player-turn {
@@ -254,8 +261,8 @@ button {
 }
 
 .game-board-footer {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
   gap: 20px;
 }
 
@@ -267,7 +274,6 @@ button {
   justify-content: center;
   align-content: center;
   text-align: center;
-  width: 96px;
   height: 64px;
   color: var(--color-dark-navy);
   border-radius: 10px;
