@@ -8,7 +8,7 @@
   --color-silver: hsl(198, 23%, 72%);
   --color-light-silver: hsl(197, 33%, 89%);
 
-  --pick-mark-bg-color: hsl(199, 35%, 12%);
+  --primary-box-bg-color: hsl(199, 35%, 12%);
 
   --primary-button-bg-color: hsl(39, 88%, 45%);
   --secondary-button-bg-color: hsl(178, 60%, 40%);
@@ -16,7 +16,7 @@
   --primary-button-backdrop: inset 0px -8px 0px var(--primary-button-bg-color);
   --secondary-button-backdrop: inset 0px -8px 0px var(--secondary-button-bg-color);
 
-  --pick-mark-backdrop: inset 0px -8px 0px var(--pick-mark-bg-color);
+  --primary-box-backdrop: inset 0px -8px 0px var(--primary-box-bg-color);
 
   --heading-font-size-l: 40px;
   --heading-font-size-m: 24px;
@@ -81,6 +81,11 @@ body {
   text-transform: uppercase;
 }
 
+body.game-started {
+  align-items: start;
+  padding-top: 28px;
+}
+
 button {
   cursor: pointer;
   border: none;
@@ -88,8 +93,6 @@ button {
   font: inherit;
   color: inherit;
 }
-
-
 
 .container {
   width: 85%;
@@ -121,7 +124,7 @@ button {
   gap: 24px;
   padding: 24px;
   background-color: var(--color-semi-navy);
-  box-shadow: inset 0px -8px 0px #10212a;
+  box-shadow: var(--primary-box-backdrop);
   border-radius: 15px;
   width: 100%;
 }
@@ -150,7 +153,6 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
   padding: 14px 22px 22px 22px;
   color: var(--color-dark-navy);
   font-size: var(--heading-font-size-xs);
@@ -180,6 +182,178 @@ button {
 .button.pick.selected {
   background-color: var(--color-silver);
   color: var(--color-dark-navy);
+}
+
+.button.reset {
+  background-color: var(--color-silver);
+  padding: 12px;
+  width: 40px;
+  height: 40px;
+  box-shadow: inset 0px -4px 0px #6b8997;
+  border-radius: 5px;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.game-board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-turn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  background-color: var(--color-semi-navy);
+  border-radius: 10px;
+  padding: 9px 15px 13px 15px;
+  width: 96px;
+  height: 40px;
+  box-shadow: inset 0px -4px 0px #10212a;
+  border-radius: 5px;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  gap: 20px;
+}
+
+.cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 96px;
+  height: 96px;
+  background-color: red;
+  background-color: var(--color-semi-navy);
+  box-shadow: var(--primary-box-backdrop);
+  border-radius: 10px;
+}
+
+.game-board-footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.your-score,
+.ties,
+.opponent-score {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-content: center;
+  text-align: center;
+  width: 96px;
+  height: 64px;
+  color: var(--color-dark-navy);
+  border-radius: 10px;
+}
+
+.your-score-value,
+.ties-value,
+.opponent-score-value {
+  font-size: var(--heading-font-size-s);
+  font-weight: bold;
+  letter-spacing: var(--heading-letter-spacing-s);
+}
+
+.your-score {
+  background-color: var(--color-cyan);
+}
+
+.ties {
+  background-color: var(--color-light-silver);
+}
+
+.opponent-score {
+  background-color: var(--color-yellow);
+}
+
+.game-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  width: 100%;
+  height: 228px;
+  background-color: var(--color-semi-navy);
+  z-index: 10;
+  font-weight: bold;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.modal-title {
+  font-size: var(--heading-font-size-m);
+  letter-spacing: var(--heading-letter-spacing-m);  
+}
+
+.modal-title.x-winner {
+  color: var(--color-cyan);
+}
+
+.modal-title.o-winner {
+  color: var(--color-yellow);
+}
+
+.modal-footer {
+  display: flex;
+  height: 52px;
+  gap: 16px;
+}
+
+.modal-footer .button.reset {
+  width: 76px;
+  height: 100%;
+  box-shadow: inset 0px -4px 0px #cc8b13;
+  box-shadow: inset 0px -4px 0px #6b8997;
+  border-radius: 10px;
+}
+
+.modal-footer .button.primary {
+  box-shadow: inset 0px -4px 0px #cc8b13;
+  border-radius: 10px;
+  height: 100%;
+  padding: 0 15px;
+}
+
+.game-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 5;
+}
+
+.fluid {
+  width: 100%;
 }
 
 .hidden {
