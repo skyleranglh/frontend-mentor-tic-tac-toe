@@ -14,9 +14,9 @@
     <script defer src="./assets/js/index.js"></script>
     <title>Frontend Mentor | Tic Tac Toe</title>
   </head>
-  <body class="game-started">
+  <body>
     <main class="container">
-      <div class="start-menu hidden">
+      <div class="start-menu">
         <header class="logo">
           <svg
             class="x-icon"
@@ -54,7 +54,7 @@
           >
             <button
               id="pick-x"
-              class="button pick"
+              class="button pick fluid"
               data-mark="X"
               aria-pressed="false"
             >
@@ -72,7 +72,7 @@
             </button>
             <button
               id="pick-o"
-              class="button pick selected"
+              class="button pick fluid selected"
               data-mark="O"
               aria-pressed="true"
             >
@@ -102,7 +102,7 @@
         </div>
       </div>
 
-      <div class="game-board">
+      <div class="game-board hidden">
         <header class="game-board-header">
           <div class="logo">
             <svg
@@ -181,19 +181,18 @@
     </main>
 
     <div class="game-modal hidden">
-      <p class="modal-label"><span class="winner">Player 1</span> Wins!</p>
+      <p class="modal-label"></p>
       <div class="modal-content">
         <h2 class="modal-title">
-          <span class="winner-mark"></span>takes the round
         </h2>
 
         <div class="modal-footer">
-          <button id="quit" class="button reset">Quit</button>
-          <button id="next-round" class="button primary">Next Round</button>
+          <button class="button reset">Quit</button>
+          <button class="button primary">Next Round</button>
         </div>
       </div>
     </div>
 
-    <div class="game-modal-backdrop hidden"></div>
+    <div class="overlay hidden"></div>
   </body>
 </html>
