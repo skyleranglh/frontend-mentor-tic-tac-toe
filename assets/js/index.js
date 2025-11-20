@@ -58,8 +58,8 @@ class Game {
     this.board = Array(9).fill(null);
 
     tiles.forEach((tile) => {
-      tile.classList.remove("filled");
       tile.textContent = "";
+      tile.classList.remove("x-scored", "o-scored");
     });
   }
 
@@ -228,6 +228,10 @@ class Game {
   updateCurrentPlayer() {
     this.currentPlayer = this.currentPlayer === "X" ? "O" : "X";
     this.displayCurrentPlayer();
+
+    tiles.forEach((tile) => {
+      tile.dataset.currentMark = this.currentPlayer;
+    });
   }
 
   addMarkToTile(index, mark) {
@@ -237,7 +241,6 @@ class Game {
     this.board[index] = mark;
 
     const currentTile = tiles[index];
-    currentTile.classList.add("filled");
     currentTile.innerHTML = mark === "X" ? xMark : oMark;
 
     this.addIconClass(currentTile.querySelector("svg"), "large");
@@ -295,6 +298,16 @@ class Game {
         this.isGameOver = true;
         this.winner = this.board[a];
 
+        tiles[a].classList.add(
+          this.winner === "X" ? "x-scored" : "o-scored"
+        );
+        tiles[b].classList.add(
+          this.winner === "X" ? "x-scored" : "o-scored"
+        );
+        tiles[c].classList.add(
+          this.winner === "X" ? "x-scored" : "o-scored"
+        );
+
         if (this.winner === this.playerMark) {
           this.playerScore += 1;
           this.displayYourScore();
@@ -333,6 +346,8 @@ class Game {
       const newTile = tile.cloneNode(true);
       tile.parentNode.replaceChild(newTile, tile);
 
+      newTile.dataset.currentMark = this.currentPlayer;
+
       newTile.addEventListener("click", () => {
         this.addMarkToTile(index, this.currentPlayer);
       });
@@ -354,7 +369,7 @@ const xMark = `
   >
     <path
       d="M15.002 1.147 32 18.145 48.998 1.147a3 3 0 0 1 4.243 0l9.612 9.612a3 3 0 0 1 0 4.243L45.855 32l16.998 16.998a3 3 0 0 1 0 4.243l-9.612 9.612a3 3 0 0 1-4.243 0L32 45.855 15.002 62.853a3 3 0 0 1-4.243 0L1.147 53.24a3 3 0 0 1 0-4.243L18.145 32 1.147 15.002a3 3 0 0 1 0-4.243l9.612-9.612a3 3 0 0 1 4.243 0Z"
-      fill="#31C3BD"
+      fill="currentColor"
       fill-rule="evenodd"
     />
   </svg>
@@ -367,7 +382,7 @@ const oMark = `
   >
     <path
       d="M32 0c17.673 0 32 14.327 32 32 0 17.673-14.327 32-32 32C14.327 64 0 49.673 0 32 0 14.327 14.327 0 32 0Zm0 18.963c-7.2 0-13.037 5.837-13.037 13.037 0 7.2 5.837 13.037 13.037 13.037 7.2 0 13.037-5.837 13.037-13.037 0-7.2-5.837-13.037-13.037-13.037Z"
-      fill="#F2B137"
+      fill="currentColor"
     />
   </svg>
 `;
@@ -381,20 +396,20 @@ const playerTurn = document.querySelector(".player-turn");
 const restartButton = document.querySelector("button.reset");
 let tiles = document.querySelectorAll(".cell");
 
-let selectedMark = "X";
+let selectedMark = "O";
 let game = null;
 
-pickButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    pickButtons.forEach((btn) => {
-      btn.classList.remove("selected");
-      btn.setAttribute("aria-pressed", "false");
+pickButtons.forEach((pickButton) => {
+  pickButton.addEventListener("click", () => {
+    pickButtons.forEach((button) => {
+      button.classList.remove("selected");
+      button.setAttribute("aria-pressed", "false");
     });
 
-    button.classList.add("selected");
-    button.setAttribute("aria-pressed", "true");
+    pickButton.classList.add("selected");
+    pickButton.setAttribute("aria-pressed", "true");
 
-    selectedMark = button.dataset.mark.toUpperCase();
+    selectedMark = pickButton.dataset.mark.toUpperCase();
   });
 });
 
