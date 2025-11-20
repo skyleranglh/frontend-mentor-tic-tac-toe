@@ -114,27 +114,37 @@ button {
 .x-icon,
 .o-icon {
   display: block;
-  width: 32px;
-  height: 32px;
 }
 
-.x-icon.small,
-.o-icon.small {
+.x-icon.s,
+.o-icon.s {
   width: 16px;
   height: 16px;
 }
 
-.x-icon.large,
-.o-icon.large {
+.x-icon.m,
+.o-icon.m {
+  width: 32px;
+  height: 32px;
+}
+
+.x-icon.l,
+.o-icon.l {
   width: 40px;
   height: 40px;
 }
 
-.x-icon.large {
+.x-icon.xl,
+.o-icon.xl {
+  width: 64px;
+  height: 64px;
+}
+
+.x-icon.l {
   color: var(--color-cyan);
 }
 
-.o-icon.large {
+.o-icon.l {
   color: var(--color-yellow);
 }
 

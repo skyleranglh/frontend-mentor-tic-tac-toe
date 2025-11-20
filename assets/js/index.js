@@ -97,7 +97,7 @@ class Game {
       modalTitle.classList.add(this.winner === "X" ? "x-winner" : "o-winner");
       modalTitle.innerHTML = this.winner === "X" ? xMark : oMark;
       modalTitle.innerHTML += " takes the round";
-      this.addIconClass(modalTitle.querySelector("svg"), "small");
+      this.addIconClass(modalTitle.querySelector("svg"), "m");
 
       const newLeftButton = leftButton.cloneNode(true);
       const newRightButton = rightButton.cloneNode(true);
@@ -197,7 +197,7 @@ class Game {
   displayCurrentPlayer() {
     const playerTurnMark = playerTurn.querySelector(".mark");
     playerTurnMark.innerHTML = this.currentPlayer === "X" ? xMark : oMark;
-    this.addIconClass(playerTurnMark.querySelector("svg"), "small");
+    this.addIconClass(playerTurnMark.querySelector("svg"), "s");
   }
 
   displayYourScore() {
@@ -243,7 +243,7 @@ class Game {
     const currentTile = tiles[index];
     currentTile.innerHTML = mark === "X" ? xMark : oMark;
 
-    this.addIconClass(currentTile.querySelector("svg"), "large");
+    this.addIconClass(currentTile.querySelector("svg"), "l");
     this.checkWinCondition();
 
     if (!this.isGameOver) {
@@ -389,13 +389,11 @@ const oMark = `
 
 const markSelector = document.querySelector(".pick-mark");
 const pickButtons = markSelector.querySelectorAll(".button.pick");
-
 const cpuModeButton = document.getElementById("mode-cpu");
-
 const playerTurn = document.querySelector(".player-turn");
 const restartButton = document.querySelector("button.reset");
-let tiles = document.querySelectorAll(".cell");
 
+let tiles = document.querySelectorAll(".cell");
 let selectedMark = "O";
 let game = null;
 
