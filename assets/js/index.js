@@ -92,8 +92,14 @@ class Game {
     const modalOverlay = document.querySelector(".overlay");
 
     if (mode === "game over") {
-      modalLabel.textContent =
-        this.winner === this.playerMark ? "You Won!" : "Oh no, you lost...";
+      if (this.mode === "CPU") {
+        modalLabel.textContent =
+          this.winner === this.playerMark ? "You Won!" : "Oh no, you lost...";
+      } else {
+        modalLabel.textContent =
+          this.winner === "X" ? "Player 1 Wins!" : "Player 2 Wins!";
+      }
+
       modalTitle.classList.add(this.winner === "X" ? "x-winner" : "o-winner");
       modalTitle.innerHTML = this.winner === "X" ? xMark : oMark;
       modalTitle.innerHTML += " takes the round";
@@ -395,6 +401,7 @@ const isTabletOrDesktop = window.matchMedia("(min-width: 540px)");
 const markSelector = document.querySelector(".pick-mark");
 const pickButtons = markSelector.querySelectorAll(".button.pick");
 const cpuModeButton = document.getElementById("mode-cpu");
+const playerModeButton = document.getElementById("mode-player");
 const playerTurn = document.querySelector(".player-turn");
 const restartButton = document.querySelector("button.reset");
 const resetButton = document.querySelector(".game-board-header .button.reset");
@@ -419,6 +426,12 @@ pickButtons.forEach((pickButton) => {
 
 cpuModeButton.addEventListener("click", () => {
   game = new Game("CPU", selectedMark);
+  game.start();
+  tiles = document.querySelectorAll(".cell");
+});
+
+playerModeButton.addEventListener("click", () => {
+  game = new Game("Player", selectedMark);
   game.start();
   tiles = document.querySelectorAll(".cell");
 });
