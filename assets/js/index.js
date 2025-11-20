@@ -390,7 +390,7 @@ const oMark = `
   </svg>
 `;
 
-const isTabletOrDesktop = window.matchMedia("(min-width: 768px)");
+const isTabletOrDesktop = window.matchMedia("(min-width: 540px)");
 
 const markSelector = document.querySelector(".pick-mark");
 const pickButtons = markSelector.querySelectorAll(".button.pick");
