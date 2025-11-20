@@ -93,11 +93,14 @@ class Game {
 
     if (mode === "game over") {
       modalLabel.textContent =
-        this.winner === this.playerMark ? "Player 1 wins!" : "Player 2 wins!";
+        this.winner === this.playerMark ? "You Won!" : "Oh no, you lost...";
       modalTitle.classList.add(this.winner === "X" ? "x-winner" : "o-winner");
       modalTitle.innerHTML = this.winner === "X" ? xMark : oMark;
       modalTitle.innerHTML += " takes the round";
-      this.addIconClass(modalTitle.querySelector("svg"), "m");
+      this.addIconClass(
+        modalTitle.querySelector("svg"),
+        isTabletOrDesktop.matches ? "xl" : "m"
+      );
 
       const newLeftButton = leftButton.cloneNode(true);
       const newRightButton = rightButton.cloneNode(true);
@@ -197,7 +200,10 @@ class Game {
   displayCurrentPlayer() {
     const playerTurnMark = playerTurn.querySelector(".mark");
     playerTurnMark.innerHTML = this.currentPlayer === "X" ? xMark : oMark;
-    this.addIconClass(playerTurnMark.querySelector("svg"), "s");
+    this.addIconClass(
+      playerTurnMark.querySelector("svg"),
+      isTabletOrDesktop.matches ? "s" : "xs"
+    );
   }
 
   displayYourScore() {
@@ -243,7 +249,10 @@ class Game {
     const currentTile = tiles[index];
     currentTile.innerHTML = mark === "X" ? xMark : oMark;
 
-    this.addIconClass(currentTile.querySelector("svg"), "l");
+    this.addIconClass(
+      currentTile.querySelector("svg"),
+      isTabletOrDesktop.matches ? "xl" : "l"
+    );
     this.checkWinCondition();
 
     if (!this.isGameOver) {
@@ -298,15 +307,9 @@ class Game {
         this.isGameOver = true;
         this.winner = this.board[a];
 
-        tiles[a].classList.add(
-          this.winner === "X" ? "x-scored" : "o-scored"
-        );
-        tiles[b].classList.add(
-          this.winner === "X" ? "x-scored" : "o-scored"
-        );
-        tiles[c].classList.add(
-          this.winner === "X" ? "x-scored" : "o-scored"
-        );
+        tiles[a].classList.add(this.winner === "X" ? "x-scored" : "o-scored");
+        tiles[b].classList.add(this.winner === "X" ? "x-scored" : "o-scored");
+        tiles[c].classList.add(this.winner === "X" ? "x-scored" : "o-scored");
 
         if (this.winner === this.playerMark) {
           this.playerScore += 1;
@@ -387,11 +390,14 @@ const oMark = `
   </svg>
 `;
 
+const isTabletOrDesktop = window.matchMedia("(min-width: 768px)");
+
 const markSelector = document.querySelector(".pick-mark");
 const pickButtons = markSelector.querySelectorAll(".button.pick");
 const cpuModeButton = document.getElementById("mode-cpu");
 const playerTurn = document.querySelector(".player-turn");
 const restartButton = document.querySelector("button.reset");
+const resetButton = document.querySelector(".game-board-header .button.reset");
 
 let tiles = document.querySelectorAll(".cell");
 let selectedMark = "O";
@@ -419,4 +425,44 @@ cpuModeButton.addEventListener("click", () => {
 
 restartButton.addEventListener("click", () => {
   if (game) game.toggleModal("restart");
+});
+
+isTabletOrDesktop.addEventListener("change", () => {
+  if (game) {
+    const resetIcon = resetButton.querySelector("svg");
+    if (resetIcon) {
+      resetIcon.classList.remove("xs", "s", "m", "l", "xl");
+      game.addIconClass(resetIcon, isTabletOrDesktop.matches ? "s" : "xs");
+    }
+
+    const playerTurnIcon = playerTurn.querySelector(".mark svg");
+    if (playerTurnIcon) {
+      playerTurnIcon.classList.remove("xs", "s", "m", "l", "xl");
+      game.addIconClass(playerTurnIcon, isTabletOrDesktop.matches ? "s" : "xs");
+    }
+
+    tiles.forEach((tile) => {
+      const tileIcon = tile.querySelector("svg");
+      if (tileIcon) {
+        tileIcon.classList.remove("xs", "s", "m", "l", "xl");
+        game.addIconClass(tileIcon, isTabletOrDesktop.matches ? "xl" : "l");
+      }
+    });
+
+    const modal = document.querySelector(".game-modal");
+    if (modal && !modal.classList.contains("hidden")) {
+      const modalIcon = modal.querySelector(".modal-title svg");
+      if (modalIcon) {
+        modalIcon.classList.remove("xs", "s", "m", "l", "xl");
+        game.addIconClass(modalIcon, isTabletOrDesktop.matches ? "xl" : "m");
+      }
+    }
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const resetIcon = resetButton.querySelector("svg");
+  if (resetIcon) {
+    resetIcon.classList.add(isTabletOrDesktop.matches ? "s" : "xs");
+  }
 });

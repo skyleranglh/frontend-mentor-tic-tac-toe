@@ -116,10 +116,16 @@ button {
   display: block;
 }
 
-.x-icon.s,
-.o-icon.s {
+.x-icon.xs,
+.o-icon.xs {
   width: 16px;
   height: 16px;
+}
+
+.x-icon.s,
+.o-icon.s {
+  width: 20px;
+  height: 20px;
 }
 
 .x-icon.m,
@@ -140,11 +146,13 @@ button {
   height: 64px;
 }
 
-.x-icon.l {
+.x-icon.l,
+.x-icon.xl {
   color: var(--color-cyan);
 }
 
-.o-icon.l {
+.o-icon.l,
+.o-icon.xl {
   color: var(--color-yellow);
 }
 
@@ -238,6 +246,16 @@ button {
 
 .button.reset:is(:hover, :focus, :active) {
   background-color: var(--color-light-silver);
+}
+
+.button.reset .reset-icon.s {
+  width: 20px;
+  height: 20px;
+}
+
+.button.reset .reset-icon.xs {
+  width: 16px;
+  height: 16px;
 }
 
 .game-board {
@@ -455,4 +473,63 @@ button {
 
 .hidden {
   display: none;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: 460px;
+  }
+
+  body.game-started {
+    align-items: center;
+    padding: 0;
+  }
+
+  .game-board {
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .player-turn {
+    width: 100%;
+    height: 52px;
+  }
+
+  .game-board-header,
+  .tiles,
+  .game-board-footer {
+    grid-template-columns: repeat(3, 140px);
+  }
+
+  .cell {
+    width: 140px;
+    height: 140px;
+  }
+
+  .cell:hover:not(:has(svg))::before,
+  .cell:focus:not(:has(svg))::before {
+    width: 64px;
+    height: 64px;
+  }
+
+  .game-modal {
+    padding: 45px;
+    height: auto;
+  }
+
+  .modal-label {
+    font-size: var(--heading-font-size-xs);
+    letter-spacing: var(--heading-letter-spacing-xs);
+  }
+
+  .modal-title {
+    font-size: var(--heading-font-size-l);
+    letter-spacing: var(--heading-letter-spacing-l);
+  }
+
+  .modal-title.x-winner,
+  .modal-title.o-winner {
+    gap: 24px;
+  }
 }
