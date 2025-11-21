@@ -110,9 +110,7 @@ class Game {
     this.displayCurrentPlayer();
     this.rebuildTiles();
 
-    if (this.shouldCpuPlay()) {
-      this.cpuPlay();
-    }
+    if (this.shouldCpuPlay()) this.cpuPlay();
   }
 
   clearBoardUI() {
@@ -319,19 +317,39 @@ class Game {
   }
 
   updateScoreDisplay() {
+    let leftLabel = "";
+    let leftScore = "";
+    let rightLabel = "";
+    let rightScore = "";
+
+    const playerIsX = this.playerMark === "X";
+
+    if (this.mode === "CPU") {
+      leftLabel = playerIsX ? "X (YOU)" : "X (CPU)";
+      leftScore = playerIsX ? this.playerScore : this.opponentScore;
+
+      rightLabel = playerIsX ? "O (CPU)" : "O (YOU)";
+      rightScore = playerIsX ? this.opponentScore : this.playerScore;
+    } else {
+      leftLabel = "X (P1)";
+      leftScore = playerIsX ? this.playerScore : this.opponentScore;
+
+      rightLabel = "O (P2)";
+      rightScore = playerIsX ? this.opponentScore : this.playerScore;
+    }
+
     if (this.scoreElements.yourLabel) {
-      this.scoreElements.yourLabel.textContent = `${this.playerMark} (YOU)`;
+      this.scoreElements.yourLabel.textContent = leftLabel;
     }
     if (this.scoreElements.yourValue) {
-      this.scoreElements.yourValue.textContent = this.playerScore;
+      this.scoreElements.yourValue.textContent = leftScore;
     }
 
     if (this.scoreElements.opponentLabel) {
-      const opponentText = this.mode === "CPU" ? "CPU" : "P2";
-      this.scoreElements.opponentLabel.textContent = `${this.opponentMark} (${opponentText})`;
+      this.scoreElements.opponentLabel.textContent = rightLabel;
     }
     if (this.scoreElements.opponentValue) {
-      this.scoreElements.opponentValue.textContent = this.opponentScore;
+      this.scoreElements.opponentValue.textContent = rightScore;
     }
 
     if (this.scoreElements.tiesValue) {
