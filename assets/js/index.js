@@ -496,7 +496,7 @@ const pickButtons =
   elements.markSelector?.querySelectorAll(".button.pick") || [];
 
 let tiles = document.querySelectorAll(".cell");
-let selectedMark = "O";
+let selectedMark = "X";
 let game = null;
 
 const handleMarkSelection = (button) => {
