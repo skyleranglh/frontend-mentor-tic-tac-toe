@@ -1,375 +1,3 @@
-class Game {
-  constructor(mode, playerMark) {
-    this.board = Array(9).fill(null);
-    this.mode = mode;
-    this.playerMark = playerMark;
-    this.opponentMark =
-      this.mode === "CPU"
-        ? playerMark === "X"
-          ? "O"
-          : "X"
-        : this.playerMark === "X"
-        ? "O"
-        : "X";
-    this.currentPlayer = "X";
-    this.winner = null;
-    this.isGameOver = false;
-    this.playerScore = 0;
-    this.opponentScore = 0;
-    this.ties = 0;
-  }
-
-  start() {
-    this.generateBoard();
-  }
-
-  restart() {
-    this.isGameOver = false;
-    this.winner = null;
-    this.playerScore = 0;
-    this.opponentScore = 0;
-    this.ties = 0;
-    this.emptyBoard();
-    this.displayYourScore();
-    this.displayOpponentScore();
-    this.displayTies();
-    this.hideBoard();
-    this.showStartMenu();
-
-    const body = document.body;
-    body.classList.remove("game-started");
-
-    tiles = document.querySelectorAll(".cell");
-  }
-
-  nextRound() {
-    this.isGameOver = false;
-    this.winner = null;
-    this.currentPlayer = "X";
-    this.emptyBoard();
-    this.displayCurrentPlayer();
-
-    if (this.mode === "CPU" && this.currentPlayer === this.opponentMark) {
-      this.cpuPlay();
-    }
-  }
-
-  emptyBoard() {
-    this.board = Array(9).fill(null);
-
-    tiles.forEach((tile) => {
-      tile.textContent = "";
-      tile.classList.remove("x-scored", "o-scored");
-    });
-  }
-
-  showStartMenu() {
-    const startMenu = document.querySelector(".start-menu");
-    startMenu.classList.remove("hidden");
-  }
-
-  hideStartMenu() {
-    const startMenu = document.querySelector(".start-menu");
-    startMenu.classList.add("hidden");
-  }
-
-  showBoard() {
-    const gameBoard = document.querySelector(".game-board");
-    gameBoard.classList.remove("hidden");
-  }
-
-  hideBoard() {
-    const gameBoard = document.querySelector(".game-board");
-    gameBoard.classList.add("hidden");
-  }
-
-  toggleModal(mode = "game over") {
-    const modal = document.querySelector(".game-modal");
-    const modalTitle = modal.querySelector(".modal-title");
-    const modalLabel = modal.querySelector(".modal-label");
-    const leftButton = modal.querySelectorAll(".button")[0];
-    const rightButton = modal.querySelectorAll(".button")[1];
-    const modalOverlay = document.querySelector(".overlay");
-
-    if (mode === "game over") {
-      if (this.mode === "CPU") {
-        modalLabel.textContent =
-          this.winner === this.playerMark ? "You Won!" : "Oh no, you lost...";
-      } else {
-        modalLabel.textContent =
-          this.winner === "X" ? "Player 1 Wins!" : "Player 2 Wins!";
-      }
-
-      modalTitle.classList.add(this.winner === "X" ? "x-winner" : "o-winner");
-      modalTitle.innerHTML = this.winner === "X" ? xMark : oMark;
-      modalTitle.innerHTML += " takes the round";
-      this.addIconClass(
-        modalTitle.querySelector("svg"),
-        isTabletOrDesktop.matches ? "xl" : "m"
-      );
-
-      const newLeftButton = leftButton.cloneNode(true);
-      const newRightButton = rightButton.cloneNode(true);
-      leftButton.parentNode.replaceChild(newLeftButton, leftButton);
-      rightButton.parentNode.replaceChild(newRightButton, rightButton);
-
-      newLeftButton.classList.remove("cancel");
-      newRightButton.classList.remove("restart");
-
-      newLeftButton.classList.add("quit");
-      newRightButton.classList.add("next-round");
-
-      newLeftButton.textContent = "Quit";
-      newRightButton.textContent = "Next Round";
-
-      newLeftButton.addEventListener("click", () => {
-        this.restart();
-        modalTitle.classList.remove("x-winner", "o-winner");
-        modal.classList.toggle("hidden");
-        modalOverlay.classList.toggle("hidden");
-      });
-
-      newRightButton.addEventListener("click", () => {
-        this.nextRound();
-        modalTitle.classList.remove("x-winner", "o-winner");
-        modal.classList.toggle("hidden");
-        modalOverlay.classList.toggle("hidden");
-      });
-    }
-
-    if (mode === "tie") {
-      modalLabel.textContent = "";
-      modalTitle.textContent = "Round Tied";
-
-      const newLeftButton = leftButton.cloneNode(true);
-      const newRightButton = rightButton.cloneNode(true);
-      leftButton.parentNode.replaceChild(newLeftButton, leftButton);
-      rightButton.parentNode.replaceChild(newRightButton, rightButton);
-
-      newLeftButton.classList.remove("cancel");
-      newRightButton.classList.remove("restart");
-
-      newLeftButton.classList.add("quit");
-      newRightButton.classList.add("next-round");
-
-      newLeftButton.textContent = "Quit";
-      newRightButton.textContent = "Next Round";
-
-      newLeftButton.addEventListener("click", () => {
-        this.restart();
-        modal.classList.toggle("hidden");
-        modalOverlay.classList.toggle("hidden");
-      });
-
-      newRightButton.addEventListener("click", () => {
-        this.nextRound();
-        modal.classList.toggle("hidden");
-        modalOverlay.classList.toggle("hidden");
-      });
-    }
-
-    if (mode === "restart") {
-      modalLabel.textContent = "";
-      modalTitle.textContent = "Restart Game?";
-      modalTitle.classList.remove("x-winner", "o-winner");
-
-      const newLeftButton = leftButton.cloneNode(true);
-      const newRightButton = rightButton.cloneNode(true);
-      leftButton.parentNode.replaceChild(newLeftButton, leftButton);
-      rightButton.parentNode.replaceChild(newRightButton, rightButton);
-
-      newLeftButton.classList.remove("quit");
-      newRightButton.classList.remove("next-round");
-
-      newLeftButton.classList.add("cancel");
-      newRightButton.classList.add("restart");
-
-      newLeftButton.textContent = "No, cancel";
-      newRightButton.textContent = "Yes, restart";
-
-      newLeftButton.addEventListener("click", () => {
-        modal.classList.toggle("hidden");
-        modalOverlay.classList.toggle("hidden");
-      });
-
-      newRightButton.addEventListener("click", () => {
-        this.restart();
-        modal.classList.toggle("hidden");
-        modalOverlay.classList.toggle("hidden");
-      });
-    }
-
-    modal.classList.toggle("hidden");
-    modalOverlay.classList.toggle("hidden");
-  }
-
-  displayCurrentPlayer() {
-    const playerTurnMark = playerTurn.querySelector(".mark");
-    playerTurnMark.innerHTML = this.currentPlayer === "X" ? xMark : oMark;
-    this.addIconClass(
-      playerTurnMark.querySelector("svg"),
-      isTabletOrDesktop.matches ? "s" : "xs"
-    );
-  }
-
-  displayYourScore() {
-    const yourScore = document.querySelector(".your-score .your-score-label");
-    const yourScoreValue = document.querySelector(
-      ".your-score .your-score-value"
-    );
-    yourScore.innerText = this.playerMark + " (YOU)";
-    yourScoreValue.innerText = this.playerScore;
-  }
-
-  displayOpponentScore() {
-    const opponentScore = document.querySelector(
-      ".opponent-score .opponent-score-label"
-    );
-    const opponentScoreValue = document.querySelector(
-      ".opponent-score .opponent-score-value"
-    );
-    opponentScore.innerText = this.opponentMark + " (CPU)";
-    opponentScoreValue.innerText = this.opponentScore;
-  }
-
-  displayTies() {
-    const tiesScore = document.querySelector(".ties .ties-value");
-    tiesScore.innerText = this.ties;
-  }
-
-  updateCurrentPlayer() {
-    this.currentPlayer = this.currentPlayer === "X" ? "O" : "X";
-    this.displayCurrentPlayer();
-
-    tiles.forEach((tile) => {
-      tile.dataset.currentMark = this.currentPlayer;
-    });
-  }
-
-  addMarkToTile(index, mark) {
-    if (this.isGameOver) return;
-    if (this.board[index] !== null) return;
-
-    this.board[index] = mark;
-
-    const currentTile = tiles[index];
-    currentTile.innerHTML = mark === "X" ? xMark : oMark;
-
-    this.addIconClass(
-      currentTile.querySelector("svg"),
-      isTabletOrDesktop.matches ? "xl" : "l"
-    );
-    this.checkWinCondition();
-
-    if (!this.isGameOver) {
-      this.updateCurrentPlayer();
-
-      if (this.mode === "CPU" && this.currentPlayer === this.opponentMark) {
-        this.cpuPlay();
-      }
-    }
-  }
-
-  addIconClass = (svgElement, size) => {
-    svgElement.classList.add(size);
-  };
-
-  cpuPlay() {
-    if (this.isGameOver) return;
-
-    const availableTiles = [];
-    this.board.forEach((tile, index) => {
-      if (tile === null) availableTiles.push(index);
-    });
-
-    if (availableTiles.length === 0) return;
-
-    const randomIndex =
-      availableTiles[Math.floor(Math.random() * availableTiles.length)];
-
-    this.addMarkToTile(randomIndex, this.opponentMark);
-  }
-
-  checkWinCondition() {
-    const winPatterns = [
-      [0, 1, 2],
-      [3, 4, 5],
-      [6, 7, 8],
-      [0, 3, 6],
-      [1, 4, 7],
-      [2, 5, 8],
-      [0, 4, 8],
-      [2, 4, 6],
-    ];
-
-    for (const pattern of winPatterns) {
-      const [a, b, c] = pattern;
-
-      if (
-        this.board[a] !== null &&
-        this.board[a] === this.board[b] &&
-        this.board[b] === this.board[c]
-      ) {
-        this.isGameOver = true;
-        this.winner = this.board[a];
-
-        tiles[a].classList.add(this.winner === "X" ? "x-scored" : "o-scored");
-        tiles[b].classList.add(this.winner === "X" ? "x-scored" : "o-scored");
-        tiles[c].classList.add(this.winner === "X" ? "x-scored" : "o-scored");
-
-        if (this.winner === this.playerMark) {
-          this.playerScore += 1;
-          this.displayYourScore();
-        } else {
-          this.opponentScore += 1;
-          this.displayOpponentScore();
-        }
-        this.toggleModal();
-        return;
-      }
-    }
-
-    const allFilled = this.board.every((cell) => cell !== null);
-
-    if (allFilled && !this.isGameOver) {
-      this.isGameOver = true;
-      this.ties += 1;
-      this.displayTies();
-      this.toggleModal("tie");
-    }
-  }
-
-  generateBoard() {
-    this.hideStartMenu();
-    this.showBoard();
-    this.displayCurrentPlayer();
-    this.displayYourScore();
-    this.displayOpponentScore();
-    this.displayTies();
-
-    const body = document.body;
-    body.classList.add("game-started");
-
-    tiles.forEach((tile, index) => {
-      tile.textContent = "";
-      const newTile = tile.cloneNode(true);
-      tile.parentNode.replaceChild(newTile, tile);
-
-      newTile.dataset.currentMark = this.currentPlayer;
-
-      newTile.addEventListener("click", () => {
-        this.addMarkToTile(index, this.currentPlayer);
-      });
-    });
-
-    tiles = document.querySelectorAll(".cell");
-
-    if (this.mode === "CPU" && this.currentPlayer === this.opponentMark) {
-      this.cpuPlay();
-    }
-  }
-}
-
 const xMark = `
   <svg
     class="x-icon"
@@ -396,86 +24,555 @@ const oMark = `
   </svg>
 `;
 
+class Game {
+  constructor(mode, playerMark) {
+    this.board = Array(9).fill(null);
+    this.mode = mode;
+    this.playerMark = playerMark;
+    this.opponentMark = playerMark === "X" ? "O" : "X";
+    this.currentPlayer = "X";
+    this.winner = null;
+    this.isGameOver = false;
+    this.playerScore = 0;
+    this.opponentScore = 0;
+    this.ties = 0;
+    this.isCpuThinking = false;
+
+    this.tiles = document.querySelectorAll(".cell");
+
+    this.elements = {
+      startMenu: document.querySelector(".start-menu"),
+      gameBoard: document.querySelector(".game-board"),
+      modal: document.querySelector(".game-modal"),
+      overlay: document.querySelector(".overlay"),
+      playerTurn: document.querySelector(".player-turn"),
+    };
+
+    this.scoreElements = {
+      yourLabel: document.querySelector(".your-score .your-score-label"),
+      yourValue: document.querySelector(".your-score .your-score-value"),
+      opponentLabel: document.querySelector(
+        ".opponent-score .opponent-score-label"
+      ),
+      opponentValue: document.querySelector(
+        ".opponent-score .opponent-score-value"
+      ),
+      tiesValue: document.querySelector(".ties .ties-value"),
+    };
+  }
+
+  static WIN_PATTERNS = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
+  ];
+
+  start() {
+    this.generateBoard();
+  }
+
+  resetGameState() {
+    this.playerScore = 0;
+    this.opponentScore = 0;
+    this.ties = 0;
+    this.resetRoundState();
+  }
+
+  resetRoundState() {
+    this.board = Array(9).fill(null);
+    this.currentPlayer = "X";
+    this.isGameOver = false;
+    this.winner = null;
+    this.isCpuThinking = false;
+  }
+
+  returnToStartMenu() {
+    this.clearBoardUI();
+    this.updateScoreDisplay();
+    this.hideBoard();
+    this.showStartMenu();
+    document.body.classList.remove("game-started");
+  }
+
+  restart() {
+    this.resetGameState();
+    this.returnToStartMenu();
+  }
+
+  nextRound() {
+    this.resetRoundState();
+    this.clearBoardUI();
+    this.displayCurrentPlayer();
+    this.rebuildTiles();
+
+    if (this.shouldCpuPlay()) {
+      this.cpuPlay();
+    }
+  }
+
+  clearBoardUI() {
+    this.tiles.forEach((tile) => {
+      tile.innerHTML = "";
+      tile.classList.remove("x-scored", "o-scored");
+
+      tile.dataset.currentMark =
+        this.mode === "CPU" ? this.playerMark : this.currentPlayer;
+    });
+  }
+
+  rebuildTiles() {
+    const oldTiles = Array.from(this.tiles);
+
+    oldTiles.forEach((tile, index) => {
+      const newTile = tile.cloneNode(true);
+      tile.parentNode.replaceChild(newTile, tile);
+      newTile.dataset.currentMark =
+        this.mode === "CPU" ? this.playerMark : this.currentPlayer;
+
+      newTile.addEventListener("click", () => {
+        this.addMarkToTile(index);
+      });
+    });
+
+    this.tiles = document.querySelectorAll(".cell");
+  }
+
+  showStartMenu() {
+    this.elements.startMenu?.classList.remove("hidden");
+  }
+
+  hideStartMenu() {
+    this.elements.startMenu?.classList.add("hidden");
+  }
+
+  showBoard() {
+    this.elements.gameBoard?.classList.remove("hidden");
+  }
+
+  hideBoard() {
+    this.elements.gameBoard?.classList.add("hidden");
+  }
+
+  toggleModal(mode = "game over") {
+    const modalElements = this.getModalElements();
+    const config = this.getModalConfig(mode);
+
+    this.setupModalContent(modalElements, config);
+    this.setupModalButtons(modalElements, config);
+    this.showModal(modalElements);
+  }
+
+  getModalElements() {
+    const modal = this.elements.modal;
+    const modalButtons = modal.querySelectorAll(".button");
+
+    return {
+      modal: this.elements.modal,
+      title: modal.querySelector(".modal-title"),
+      label: modal.querySelector(".modal-label"),
+      leftButton: modalButtons[0],
+      rightButton: modalButtons[1],
+      overlay: this.elements.overlay,
+    };
+  }
+
+  getModalConfig(mode) {
+    const configs = {
+      "game over": {
+        label:
+          this.mode === "CPU"
+            ? this.winner === this.playerMark
+              ? "You Won!"
+              : "Oh no, you lost..."
+            : this.winner === "X"
+            ? "Player 1 Wins!"
+            : "Player 2 Wins!",
+        title: this.winner === "X" ? xMark : oMark,
+        titleSuffix: " takes the round",
+        titleClass: this.winner === "X" ? "x-winner" : "o-winner",
+        leftButton: {
+          text: "Quit",
+          class: "reset",
+          action: () => this.handleQuit(),
+        },
+        rightButton: {
+          text: "Next Round",
+          class: "next-round",
+          action: () => this.handleNextRound(),
+        },
+      },
+      tie: {
+        label: "",
+        title: "Round Tied",
+        titleClass: "",
+        leftButton: {
+          text: "Quit",
+          class: "reset",
+          action: () => this.handleQuit(),
+        },
+        rightButton: {
+          text: "Next Round",
+          class: "next-round",
+          action: () => this.handleNextRound(),
+        },
+      },
+      restart: {
+        label: "",
+        title: "Restart Game?",
+        titleClass: "",
+        leftButton: {
+          text: "No, cancel",
+          class: "reset cancel fluid",
+          action: () => this.closeModal(),
+        },
+        rightButton: {
+          text: "Yes, restart",
+          class: "primary restart",
+          action: () => this.handleRestart(),
+        },
+      },
+    };
+
+    return configs[mode];
+  }
+
+  setupModalContent(elements, config) {
+    elements.label.textContent = config.label;
+
+    elements.title.classList.remove("x-winner", "o-winner");
+
+    if (config.titleClass) {
+      elements.title.classList.add(config.titleClass);
+    }
+
+    if (config.title.includes("<svg")) {
+      elements.title.innerHTML = config.title + (config.titleSuffix || "");
+      const svg = elements.title.querySelector("svg");
+      if (svg) {
+        this.addIconClass(svg, isTabletOrDesktop.matches ? "xl" : "m");
+      }
+    } else {
+      elements.title.textContent = config.title;
+    }
+  }
+
+  setupModalButtons(elements, config) {
+    const newLeft = elements.leftButton.cloneNode(true);
+    const newRight = elements.rightButton.cloneNode(true);
+
+    elements.leftButton.parentNode.replaceChild(newLeft, elements.leftButton);
+    elements.rightButton.parentNode.replaceChild(
+      newRight,
+      elements.rightButton
+    );
+
+    newLeft.className = `button secondary ${config.leftButton.class}`;
+    newRight.className = `button primary ${config.rightButton.class}`;
+
+    newLeft.textContent = config.leftButton.text;
+    newRight.textContent = config.rightButton.text;
+
+    newLeft.addEventListener("click", config.leftButton.action);
+    newRight.addEventListener("click", config.rightButton.action);
+  }
+
+  showModal(elements) {
+    elements.modal.classList.remove("hidden");
+    elements.overlay.classList.remove("hidden");
+  }
+
+  closeModal() {
+    this.elements.modal?.classList.add("hidden");
+    this.elements.overlay?.classList.add("hidden");
+  }
+
+  handleQuit() {
+    this.restart();
+    this.closeModal();
+  }
+
+  handleNextRound() {
+    this.nextRound();
+    this.closeModal();
+  }
+
+  handleRestart() {
+    this.restart();
+    this.closeModal();
+  }
+
+  displayCurrentPlayer() {
+    const playerTurnMark = this.elements.playerTurn?.querySelector(".mark");
+    if (!playerTurnMark) return;
+
+    playerTurnMark.innerHTML = this.currentPlayer === "X" ? xMark : oMark;
+
+    const svg = playerTurnMark.querySelector("svg");
+    if (svg) {
+      this.addIconClass(svg, isTabletOrDesktop.matches ? "s" : "xs");
+    }
+  }
+
+  updateScoreDisplay() {
+    if (this.scoreElements.yourLabel) {
+      this.scoreElements.yourLabel.textContent = `${this.playerMark} (YOU)`;
+    }
+    if (this.scoreElements.yourValue) {
+      this.scoreElements.yourValue.textContent = this.playerScore;
+    }
+
+    if (this.scoreElements.opponentLabel) {
+      const opponentText = this.mode === "CPU" ? "CPU" : "P2";
+      this.scoreElements.opponentLabel.textContent = `${this.opponentMark} (${opponentText})`;
+    }
+    if (this.scoreElements.opponentValue) {
+      this.scoreElements.opponentValue.textContent = this.opponentScore;
+    }
+
+    if (this.scoreElements.tiesValue) {
+      this.scoreElements.tiesValue.textContent = this.ties;
+    }
+  }
+
+  updateCurrentPlayer() {
+    this.currentPlayer = this.currentPlayer === "X" ? "O" : "X";
+    this.displayCurrentPlayer();
+
+    this.tiles.forEach((tile) => {
+      if (this.mode === "CPU") {
+        tile.dataset.currentMark = this.playerMark;
+      } else {
+        tile.dataset.currentMark = this.currentPlayer;
+      }
+    });
+  }
+
+  addMarkToTile(index) {
+    if (this.isCpuThinking || this.isGameOver || this.board[index] !== null)
+      return;
+
+    const mark = this.currentPlayer;
+    this.board[index] = mark;
+
+    const currentTile = this.tiles[index];
+    currentTile.innerHTML = mark === "X" ? xMark : oMark;
+
+    this.addIconClass(
+      currentTile.querySelector("svg"),
+      isTabletOrDesktop.matches ? "xl" : "l"
+    );
+    this.checkWinCondition();
+
+    if (!this.isGameOver) {
+      this.updateCurrentPlayer();
+
+      if (this.shouldCpuPlay()) this.cpuPlay();
+    }
+  }
+
+  addIconClass(svgElement, size) {
+    if (!svgElement) return;
+
+    svgElement.classList.remove("xs", "s", "m", "l", "xl");
+    svgElement.classList.add(size);
+  }
+
+  cpuPlay() {
+    if (this.isGameOver) return;
+
+    this.isCpuThinking = true;
+
+    const availableIndices = this.board
+      .map((cell, index) => (cell === null ? index : null))
+      .filter((index) => index !== null);
+
+    if (availableIndices.length === 0) {
+      this.isCpuThinking = false;
+      return;
+    }
+
+    const randomIndex =
+      availableIndices[Math.floor(Math.random() * availableIndices.length)];
+
+    setTimeout(() => {
+      this.isCpuThinking = false;
+      this.addMarkToTile(randomIndex);
+    }, 500);
+  }
+
+  checkWinCondition() {
+    const winningPattern = this.findWinningPattern();
+
+    if (winningPattern) {
+      this.handleWin(winningPattern);
+      return;
+    }
+
+    if (this.isBoardFull()) this.handleTie();
+  }
+
+  findWinningPattern() {
+    return Game.WIN_PATTERNS.find(
+      ([a, b, c]) =>
+        this.board[a] !== null &&
+        this.board[a] === this.board[b] &&
+        this.board[b] === this.board[c]
+    );
+  }
+
+  isBoardFull() {
+    return this.board.every((cell) => cell !== null);
+  }
+
+  handleWin(pattern) {
+    const [a, b, c] = pattern;
+    this.isGameOver = true;
+    this.winner = this.board[a];
+
+    this.highlightWinningTiles([a, b, c]);
+    this.updateWinnerScore();
+    this.toggleModal();
+  }
+
+  highlightWinningTiles(indices) {
+    const winClass = this.winner === "X" ? "x-scored" : "o-scored";
+    indices.forEach((index) => {
+      this.tiles[index].classList.add(winClass);
+    });
+  }
+
+  updateWinnerScore() {
+    if (this.winner === this.playerMark) {
+      this.playerScore++;
+    } else {
+      this.opponentScore++;
+    }
+    this.updateScoreDisplay();
+  }
+
+  handleTie() {
+    this.isGameOver = true;
+    this.ties++;
+    this.updateScoreDisplay();
+    this.toggleModal("tie");
+  }
+
+  generateBoard() {
+    this.setupUI();
+    this.rebuildTiles();
+
+    if (this.shouldCpuPlay()) this.cpuPlay();
+  }
+
+  setupUI() {
+    this.hideStartMenu();
+    this.showBoard();
+    this.updateScoreDisplay();
+    this.displayCurrentPlayer();
+    document.body.classList.add("game-started");
+  }
+
+  shouldCpuPlay() {
+    return this.mode === "CPU" && this.currentPlayer === this.opponentMark;
+  }
+}
+
 const isTabletOrDesktop = window.matchMedia("(min-width: 540px)");
 
-const markSelector = document.querySelector(".pick-mark");
-const pickButtons = markSelector.querySelectorAll(".button.pick");
-const cpuModeButton = document.getElementById("mode-cpu");
-const playerModeButton = document.getElementById("mode-player");
-const playerTurn = document.querySelector(".player-turn");
-const restartButton = document.querySelector("button.reset");
-const resetButton = document.querySelector(".game-board-header .button.reset");
+const elements = {
+  markSelector: document.querySelector(".pick-mark"),
+  cpuModeButton: document.getElementById("mode-cpu"),
+  playerModeButton: document.getElementById("mode-player"),
+  playerTurn: document.querySelector(".player-turn"),
+  resetButton: document.querySelector(".game-board-header .button.reset"),
+};
+
+const pickButtons =
+  elements.markSelector?.querySelectorAll(".button.pick") || [];
 
 let tiles = document.querySelectorAll(".cell");
 let selectedMark = "O";
 let game = null;
 
-pickButtons.forEach((pickButton) => {
-  pickButton.addEventListener("click", () => {
-    pickButtons.forEach((button) => {
-      button.classList.remove("selected");
-      button.setAttribute("aria-pressed", "false");
-    });
-
-    pickButton.classList.add("selected");
-    pickButton.setAttribute("aria-pressed", "true");
-
-    selectedMark = pickButton.dataset.mark.toUpperCase();
+const handleMarkSelection = (button) => {
+  pickButtons.forEach((pickButton) => {
+    pickButton.classList.remove("selected");
+    pickButton.setAttribute("aria-pressed", "false");
   });
-});
 
-cpuModeButton.addEventListener("click", () => {
+  button.classList.add("selected");
+  button.setAttribute("aria-pressed", "true");
+  selectedMark = button.dataset.mark.toUpperCase();
+};
+
+const startCpuGame = () => {
   game = new Game("CPU", selectedMark);
   game.start();
-  tiles = document.querySelectorAll(".cell");
-});
+};
 
-playerModeButton.addEventListener("click", () => {
+const startPlayerGame = () => {
   game = new Game("Player", selectedMark);
   game.start();
-  tiles = document.querySelectorAll(".cell");
-});
+};
 
-restartButton.addEventListener("click", () => {
+const showRestartModal = () => {
   if (game) game.toggleModal("restart");
-});
+};
 
-isTabletOrDesktop.addEventListener("change", () => {
-  if (game) {
-    const resetIcon = resetButton.querySelector("svg");
-    if (resetIcon) {
-      resetIcon.classList.remove("xs", "s", "m", "l", "xl");
-      game.addIconClass(resetIcon, isTabletOrDesktop.matches ? "s" : "xs");
-    }
+const updateIconSizes = () => {
+  if (!game) return;
 
-    const playerTurnIcon = playerTurn.querySelector(".mark svg");
-    if (playerTurnIcon) {
-      playerTurnIcon.classList.remove("xs", "s", "m", "l", "xl");
-      game.addIconClass(playerTurnIcon, isTabletOrDesktop.matches ? "s" : "xs");
-    }
+  const isMobile = !isTabletOrDesktop.matches;
 
-    tiles.forEach((tile) => {
-      const tileIcon = tile.querySelector("svg");
-      if (tileIcon) {
-        tileIcon.classList.remove("xs", "s", "m", "l", "xl");
-        game.addIconClass(tileIcon, isTabletOrDesktop.matches ? "xl" : "l");
-      }
-    });
+  updateElementIcon(
+    elements.resetButton?.querySelector("svg"),
+    isMobile ? "xs" : "s"
+  );
 
-    const modal = document.querySelector(".game-modal");
-    if (modal && !modal.classList.contains("hidden")) {
-      const modalIcon = modal.querySelector(".modal-title svg");
-      if (modalIcon) {
-        modalIcon.classList.remove("xs", "s", "m", "l", "xl");
-        game.addIconClass(modalIcon, isTabletOrDesktop.matches ? "xl" : "m");
-      }
-    }
+  updateElementIcon(
+    elements.playerTurn?.querySelector(".mark svg"),
+    isMobile ? "xs" : "s"
+  );
+
+  game.tiles.forEach((tile) => {
+    updateElementIcon(tile.querySelector("svg"), isMobile ? "l" : "xl");
+  });
+
+  const modal = document.querySelector(".game-modal");
+  if (modal && !modal.classList.contains("hidden")) {
+    updateElementIcon(
+      modal.querySelector(".modal-title svg"),
+      isMobile ? "m" : "xl"
+    );
   }
-});
+};
 
-document.addEventListener("DOMContentLoaded", () => {
-  const resetIcon = resetButton.querySelector("svg");
+const updateElementIcon = (iconElement, size) => {
+  if (!iconElement) return;
+
+  iconElement.classList.remove("xs", "s", "m", "l", "xl");
+  iconElement.classList.add(size);
+};
+
+function initializeResetButtonIcon() {
+  const resetIcon = elements.resetButton?.querySelector("svg");
   if (resetIcon) {
     resetIcon.classList.add(isTabletOrDesktop.matches ? "s" : "xs");
   }
+}
+
+pickButtons.forEach((button) => {
+  button.addEventListener("click", () => handleMarkSelection(button));
 });
+
+elements.cpuModeButton?.addEventListener("click", startCpuGame);
+elements.playerModeButton?.addEventListener("click", startPlayerGame);
+elements.resetButton?.addEventListener("click", showRestartModal);
+
+isTabletOrDesktop.addEventListener("change", updateIconSizes);
+document.addEventListener("DOMContentLoaded", initializeResetButtonIcon);
